@@ -7,3 +7,29 @@
     color: white;
     border: none;
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Tablet and phone: stack Category, Trees and Cart */
+@media (max-width: 1023px) {
+    main section.grid-cols-15 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    main section.grid-cols-15>* {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Phone: full-width banner text */
+@media (max-width: 767px) {
+    .banner.grid-cols-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .banner>div:not(.banner-info) {
+        display: none;
+    }
+}

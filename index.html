@@ -44,9 +44,9 @@
 
                         <ul tabindex="-1"
                             class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
-                            <li><a>About</a></li>
-                            <li><a>Gallery</a></li>
-                            <li><a>Plant a Tree</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#plant">Plant a Tree</a></li>
                         </ul>
                     </div>
 
@@ -55,14 +55,14 @@
 
                 <div class="navbar-center hidden md:flex">
                     <ul class="rounded-box p-2 shadow flex gap-3 text-white cursor-pointer">
-                        <li><a>About</a></li>
-                        <li><a>Gallery</a></li>
-                        <li><a>Plant a Tree</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#plant">Plant a Tree</a></li>
                     </ul>
                 </div>
 
                 <div class="navbar-end">
-                    <a class="btn bg-[#FACC15] text-[#15803D] rounded-full">Plant a Tree</a>
+                    <a href="#plant" class="btn bg-[#FACC15] text-[#15803D] rounded-full">Plant a Tree</a>
                 </div>
 
             </div>
@@ -81,7 +81,7 @@
                 <p>Join our mission to plant 1 million trees and make the Earth greener for future
                     generations.</p>
                 <div class="mt-5">
-                    <a class="btn bg-[#FACC15] text-[#15803D] rounded-full">Plant a Tree</a>
+                    <a href="#plant" class="btn bg-[#FACC15] text-[#15803D] rounded-full">Plant a Tree</a>
                 </div>
             </div>
             <div class="w-full col-span-1">
@@ -92,7 +92,7 @@
     </header>
 
     <main class="mx-auto bg-[#F0FDF4]">
-        <section>
+        <section id="gallery">
             <h1 class="header text-green-600 text-4xl text-center font-bold mt-5">Choose Your Trees</h1>
         </section>
         <section class="bg-[#F0FDF4] grid grid-cols-15 gap-5 p-2">
@@ -173,7 +173,7 @@
                 </div>
 
                 <div class=" gap-6">
-                    <img id="modal-image" src="" alt="plant" class="w-full h-[250px]! object-cover rounded-lg mb-6">
+                    <img id="modal-image" src="" alt="plant" class="w-full h-62.5! object-cover rounded-lg mb-6">
 
                     <div class="modal-info">
                         <p class="text-sm text-gray-500 mb-2">
@@ -184,7 +184,7 @@
                             <span id="modal-description"></span>
                         </p>
                         <div class="flex items-baseline gap-2 mb-4">
-                            <span class="text-2xl font-bold text-green-600">$<span id="modal-price">0</span>
+                            <span class="text-2xl font-bold text-green-600">$<span id="modal-price">0</span></span>
                         </div>
                     </div>
                 </div>
@@ -202,11 +202,52 @@
 
 
 
+        <!-- About the Campaign -->
+        <section id="about" class="max-w-5xl mx-auto px-4 py-16">
+            <h2 class="text-3xl font-bold text-center mb-8">About the Campaign</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <img class="w-full rounded-lg object-cover" src="./assets/about.png" alt="Young green plant">
+                <div class="space-y-4">
+                    <p>Green Earth is a global tree plantation initiative dedicated to fighting climate change. Since
+                        our start, we've planted over 500,000 trees worldwide. By joining our campaign, you help restore
+                        forests, create habitats for wildlife, and combat global warming.</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Restoration of natural habitats</li>
+                        <li>Improvement of air quality</li>
+                        <li>Support for local communities</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Impact -->
+        <section class="bg-[#CFF0DC] px-4 py-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Impact</h2>
+            <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                <div class="card card-body bg-white"><p class="text-4xl font-bold text-[#15803D]">500K+</p><p>Trees Planted</p></div>
+                <div class="card card-body bg-white"><p class="text-4xl font-bold text-[#15803D]">120+</p><p>Communities Involved</p></div>
+                <div class="card card-body bg-white"><p class="text-4xl font-bold text-[#15803D]">30+</p><p>Countries Reached</p></div>
+            </div>
+        </section>
+
+        <!-- Plant a Tree Today -->
+        <section id="plant" class="bg-[#166534] px-4 py-16">
+            <h2 class="text-3xl font-bold text-center text-white mb-8">Plant a Tree Today</h2>
+            <form id="donate-form" class="max-w-md mx-auto card card-body bg-[#15803D] gap-3">
+                <input class="input w-full" type="text" placeholder="Your Name" aria-label="Your Name" required>
+                <input class="input w-full" type="email" placeholder="Your Email Address" aria-label="Your Email Address" required>
+                <input class="input w-full" type="number" min="1" placeholder="Number of Trees" aria-label="Number of Trees" required>
+                <button type="submit" class="btn bg-[#FACC15] text-[#15803D] w-full">Donate Now</button>
+                <p id="donate-message" class="text-white text-center" role="status"></p>
+            </form>
+        </section>
+
+
     </main>
 
 
-    <footer>
-
+    <footer class="bg-[#14532D] text-white text-center py-6 px-4">
+        <p>&copy; 2025 Green Earth. All Rights Reserved.</p>
     </footer>
 
 
