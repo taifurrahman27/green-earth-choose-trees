@@ -91,64 +91,116 @@
 
     </header>
 
-    <main class="bg-[#F0FDF4]">
+    <main class="mx-auto bg-[#F0FDF4]">
         <section>
-            <h1 class="header bg-amber-200 text-green-600 text-6xl text-center font-bold">Choose Your Trees</h1>
+            <h1 class="header text-green-600 text-4xl text-center font-bold mt-5">Choose Your Trees</h1>
         </section>
-        <section class="bg-gray-300 grid grid-cols-15 gap-2.5 p-2">
+        <section class="bg-[#F0FDF4] grid grid-cols-15 gap-5 p-2">
             <div class="card card-body shadow-xl  col-span-3 text-center">
-                <h2 class="font-bold text-4xl">
+                <h2 class="font-bold text-2xl">
                     Category
                 </h2>
 
-                <div id="all-tree-category" class="btn btn-suceess">
+                <div id="all-category-btn" class="btn w-full">
                     All Category
                 </div>
 
-                <div id="category-btn">
+                <div id="category-container-btn" class="space-y-3">
 
                 </div>
             </div>
 
 
-            <div class="card shadow-xl bg-green-400 col-span-8 text-center">
-                <div id="all-trees-cards" class="card card-body grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">
+            <div class="bg-[#F0FDF4] card card-body shadow-xl col-span-9">
+                <div id="all-trees-cards-container"
+                    class="card card-body grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
 
-                    <div class="card bg-base-100 shadow-sm">
-                        <figure>
 
-                        </figure>
-                        <div class="card p-4">
-                            <h2 class="card-title">
-                                Card Title
-                                <div class="badge badge-secondary">NEW</div>
-                            </h2>
-                            <p>A card component has a figure, a body part, and inside body there are title and actions
-                                parts</p>
-                            <div class="card-actions justify-end">
-                                <div class="badge badge-outline">Fashion</div>
-                                <div class="badge badge-outline">Products</div>
-                            </div>
-                            <div class="card-actions">
-                                <button class="btn btn-primary w-full rounded-full">Buy Now</button>
-                            </div>
-                        </div>
-
-                    </div>
                 </div>
+
+                <div id="loading-spinner" class="h-[60vh] hidden">
+                    <span class="loading loading-dots loading-xl hidden justify-center items-center"></span>
+                </div>
+
             </div>
 
 
-            <div class="card card-body shadow-xl bg-gray-300 col-span-4 text-center">
-                <h2 class="font-bold text-4xl">
+            <div class="card card-body shadow-xl bg-[#F0FDF4] col-span-3 text-center">
+                <h2 class="font-bold text-2xl">
                     Cart
                 </h2>
 
-                <div class="cart-info">
-                    <h3>Tree Name</h3>
+                <div class="space-y-4">
+                    <div id="cart-container" class="space-y-4">
+
+                        <div class="card card-body bg-slate-100">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h2>Name</h2>
+                                    <p> $2000 × 10</p>
+                                </div>
+                                <button class="btn btn-ghost">X</button>
+                            </div>
+                            <p class="text-right font-semibold text-xl">$500</p>
+                        </div>
+
+                    </div>
+
+                    <div id="empty-cart-message" class="text-center py-4">
+                        <p>Your cart is empty</p>
+                        <p>Add trees to get started</p>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-green-50 rounded-lg p-4 my-3 font-bold">
+                        <span>Total:</span>
+                        <span id="total-price">$0</span>
+                    </div>
+
+
                 </div>
             </div>
+
         </section>
+
+
+        <dialog id="tree-details-modal" class="modal">
+            <div class="modal-box">
+
+                <div class="flex justify-between items-start mb-3">
+                    <h3 class="font-bold text-2xl text-green-600" id="modal-title">Tree Details</h3>
+                    <button class="btn btn-sm btn-circle btn-ghost"
+                        onclick="document.getElementById('tree-details-modal').close()">✕</button>
+                </div>
+
+                <div class=" gap-6">
+                    <img id="modal-image" src="" alt="plant" class="w-full h-[250px]! object-cover rounded-lg mb-6">
+
+                    <div class="modal-info">
+                        <p class="text-sm text-gray-500 mb-2">
+                            <span class="font-bold">Category:</span>
+                            <span id="modal-category" class="badge badge-primary"></span>
+                        </p>
+                        <p class="text-sm text-gray-600 mb-4">
+                            <span id="modal-description"></span>
+                        </p>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-2xl font-bold text-green-600">$<span id="modal-price">0</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="modal-action">
+                    <form method="dialog">
+
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+
+            </div>
+        </dialog>
+
+
 
     </main>
 
@@ -159,6 +211,7 @@
 
 
     <script src="./script/index.js"></script>
+
 </body>
 
 </html>
