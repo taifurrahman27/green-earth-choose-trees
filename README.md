@@ -1,5 +1,24 @@
 # Green Earth
 
+A tree shop landing page where visitors browse trees by category and build a cart.
+
+## Features
+
+- Categories and trees loaded from a REST API
+- Tree details in a popup
+- Cart with quantities and total, saved in the browser
+- Error messages when a request fails
+- Layout for desktop, tablet and phone
+- Campaign, impact and "Plant a Tree" sections (the donation form is a demo and takes no payment)
+
+## Built with
+
+HTML, Tailwind CSS 4, DaisyUI 5 and vanilla JavaScript
+
+## Run locally
+
+Clone the repository and open `index.html` with the VS Code Live Server extension. An internet connection is needed.
+
 ## 🌴 API Endpoints
 
 ## 1. Get 🌴 All Categories

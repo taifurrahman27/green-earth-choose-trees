@@ -182,6 +182,7 @@ function addToCart(id, name, price) {
   updateCart();
 }
 function updateCart() {
+  saveCart();
   cartContainer.innerHTML = "";
 
   if (cart.length === 0) {
@@ -218,6 +219,7 @@ function removeFromCart(treeId) {
 }
 
 // Replace the sample cart item in the HTML with the real (empty) cart
+cart = loadSavedCart(); // bring back the cart from the last visit
 updateCart();
 
 // Highlight "All Category" on first load
@@ -241,3 +243,22 @@ donateForm.addEventListener("submit", (event) => {
     "Thank you! This is a demo form, so no payment was made.";
   donateForm.reset();
 });
+
+// Keep the cart after a page refresh
+function saveCart() {
+  try {
+    localStorage.setItem("green-earth-cart", JSON.stringify(cart));
+  } catch (error) {
+    console.error(error); // storage blocked or full
+  }
+}
+
+function loadSavedCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("green-earth-cart"));
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
