@@ -16,6 +16,7 @@ const cartContainer = document.getElementById("cart-container");
 const totalPrice = document.getElementById("total-price");
 const emptyCartMessage = document.getElementById("empty-cart-message");
 let cart = [];
+let latestRequest = 0; // only the newest tree request may update the page
 
 function showLoading() {
   loadingSpinner.classList.remove("hidden");
@@ -27,11 +28,46 @@ function hideLoading() {
   loadingSpinner.classList.add("hidden");
 }
 
+// Fetch JSON and treat HTTP errors (404, 500) as failures
+async function fetchData(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+  return res.json();
+}
+
+function showMessage(message) {
+  allTreesCardContainer.innerHTML = `<p class="col-span-full text-center py-10">${message}</p>`;
+}
+
+// Shared loader for "All Category" and single categories
+async function showTrees(url) {
+  const request = ++latestRequest;
+  showLoading();
+  try {
+    const data = await fetchData(url);
+    if (request !== latestRequest) return; // a newer click won
+    console.log(data);
+    hideLoading();
+    displayTrees(data.plants);
+  } catch (error) {
+    console.error(error);
+    if (request !== latestRequest) return;
+    hideLoading();
+    showMessage("Could not load trees. Please try again.");
+  }
+}
+
 async function loadCategories() {
-  const res = await fetch(
-    "https://openapi.programming-hero.com/api/categories",
-  );
-  const data = await res.json();
+  let data;
+  try {
+    data = await fetchData(
+      "https://openapi.programming-hero.com/api/categories",
+    );
+  } catch (error) {
+    console.error(error);
+    categoryContainerBtn.innerHTML = `<p class="text-red-500">Could not load categories.</p>`;
+    return;
+  }
 
   data.categories.forEach((category) => {
     const btn = document.createElement("button");
@@ -44,7 +80,6 @@ async function loadCategories() {
 
 async function selectCategory(categoryId, btn) {
   console.log(categoryId, btn);
-  showLoading();
 
   const allButtons = document.querySelectorAll(
     "#category-container-btn button, #all-category-btn",
@@ -58,14 +93,7 @@ async function selectCategory(categoryId, btn) {
   btn.classList.add("btn-primary");
   btn.classList.remove("btn-outline");
 
-  const res = await fetch(
-    `https://openapi.programming-hero.com/api/category/${categoryId}`,
-  );
-  const data = await res.json();
-  console.log(data);
-  displayTrees(data.plants);
-
-  hideLoading();
+  showTrees(`https://openapi.programming-hero.com/api/category/${categoryId}`);
 }
 
 allCategoryBtn.addEventListener("click", () => {
@@ -84,11 +112,7 @@ allCategoryBtn.addEventListener("click", () => {
 });
 
 async function loadTrees() {
-  showLoading();
-  const res = await fetch("https://openapi.programming-hero.com/api/plants");
-  const data = await res.json();
-  hideLoading();
-  displayTrees(data.plants);
+  showTrees("https://openapi.programming-hero.com/api/plants");
 }
 function displayTrees(trees) {
   trees.forEach((tree) => {
@@ -119,10 +143,16 @@ function displayTrees(trees) {
   });
 }
 async function openTreeModal(treeId) {
-  const res = await fetch(
-    `https://openapi.programming-hero.com/api/plant/${treeId}`,
-  );
-  const data = await res.json();
+  let data;
+  try {
+    data = await fetchData(
+      `https://openapi.programming-hero.com/api/plant/${treeId}`,
+    );
+  } catch (error) {
+    console.error(error);
+    alert("Could not load tree details. Please try again.");
+    return;
+  }
   const plantDetails = data.plants;
   modalTitle.textContent = plantDetails.name;
   modalImage.src = plantDetails.image;
